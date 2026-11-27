@@ -12,3 +12,15 @@ dist/
 .vscode/
 .claude/settings.local.json
 .DS_Store
+
+# Agentic Developer dogfoods itself: the agent-facing instructions and
+# skills are generated from the canonical standards/ and skills/ by the
+# launcher, so they are not committed here (only the canonical source
+# is). `.agentic/config.toml` and `.claude/settings.json` are kept.
+/AGENTS.md
+/CLAUDE.md
+.claude/skills/
+.agents/
+.codex/
+.agentic/manifest.json
+.agentic/sync-state.json

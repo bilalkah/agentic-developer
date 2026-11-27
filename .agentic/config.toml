@@ -1,0 +1,31 @@
+# Agentic Developer — project configuration.
+# Start to sync provider files. Use auto to detect the profile.
+
+profile = "generic"
+providers = ["claude_code", "codex"]
+
+# Reserved for future cross-provider collaboration support.
+[collaboration]
+enabled = false
+
+# Live sync keeps provider files current during an active session
+# and is ON by default: `agentic start`/`update` install a Claude
+# Code UserPromptSubmit hook that runs `agentic sync` between turns.
+# Codex syncs at start and on resume. No session is ever restarted
+# automatically. To opt out, uncomment the line below.
+[sync]
+# live = false
+
+# Verification checks run by `agentic verify` (no AI). Edit these
+# to match your project. A missing tool or timeout is reported,
+# never a pass. Set optional = true for checks that may be absent.
+#
+# [[checks]]
+# name = "tests"
+# command = "pytest -q"
+# timeout = 600
+#
+# [[checks]]
+# name = "lint"
+# command = "ruff check ."
+# optional = true
