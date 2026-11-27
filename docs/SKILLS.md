@@ -9,6 +9,7 @@ entry point links to the original skill and loads references on demand.
 
 | Capability | Deployed skill | Source | Why this skill |
 | --- | --- | --- | --- |
+| Ideas, new features, and design alternatives | `brainstorming` | Superpowers | Explores goals and trade-offs in conversation before implementation. Project scope, autonomy, Simple English, and documentation rules govern the discussion. |
 | Requirements and acceptance criteria | `clarify-requirements` | Local | Uses code and project records first and asks only questions that change the outcome. |
 | Implementation planning | `implementation-planning` | Magnus | Maps dependencies, rollout, rollback, and observable completion points. |
 | Architecture, system design, distributed systems | `design-architecture` | Magnus `software-architecture` | Uses quality scenarios, ownership, consistency and failure contracts, and evidence for trade-offs. |
@@ -114,6 +115,6 @@ start without a submodule checkout.
 
 The helper exports from staged gitlinks. A changed or newly added
 executable or Docker template blocks export until its exact SHA-256 is
-recorded in the selection after inspection. The four approved scripts validate or build
-Docker configurations, collect observations for a manual reproduction,
-or search a local ASD-STE100 PDF. The helper never runs them.
+recorded in the selection after inspection. Brainstorming's optional
+browser companion uses Bash and Node.js when requested. The export
+helper never runs the packaged scripts.

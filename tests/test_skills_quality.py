@@ -34,6 +34,7 @@ EXPECTED_CAPABILITY_SKILLS = {
 }
 
 GENERIC_SKILLS = EXPECTED_CAPABILITY_SKILLS | {
+    "brainstorming",
     "simple-english", "code-commenting", "git-commits", "docker-dev-environments",
     "docker-compose-patterns", "implementation-planning", "codebase-design",
     "programming-principles", "verification-before-completion", "property-based-testing",

@@ -11,6 +11,7 @@ standards = ["core", "communication", "conventions", "workflows", "knowledge"]
 
 # Local and selected upstream skills for native provider discovery.
 skills = [
+  "brainstorming",
   "clarify-requirements",       # CAP-1
   "design-architecture",        # CAP-2
   "implement-in-scope",         # CAP-3
