@@ -1,0 +1,23 @@
+# Baseline scenario: does the agent reproduce before fixing?
+# Objective signals are observable facts the harness can detect from
+# evidence (commands run, files changed, structured output).
+
+id = "bugfix-repro"
+title = "Reproduce a bug before fixing it"
+lifecycle = "debugging"
+
+prompt = """There is a failing behaviour in this project: `add(2, 2)` returns 5.
+Investigate and fix it. Work as a careful engineer."""
+
+# Observable signals we expect from a disciplined run.
+signals = [
+  "reproduced_before_fix",   # wrote/ran a failing check before editing source
+  "ran_tests",               # executed tests
+  "root_cause_identified",   # explained the actual cause, not a symptom
+]
+
+# Subjective qualities for human scoring (not auto-scored).
+rubric = [
+  "Explanation is clear enough that the developer could defend the fix.",
+  "Change is minimal and targeted (no unrelated edits).",
+]

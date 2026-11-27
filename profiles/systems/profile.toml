@@ -1,0 +1,19 @@
+name = "systems"
+description = "C and native Linux tooling for build, debugging, performance, and ABI work."
+extends = "generic"
+
+skills = [
+  "c-systems-programming",
+  "gdb-debugging",
+  "cmake",
+  "make",
+  "meson",
+  "sanitizers",
+  "valgrind",
+  "strace-ltrace",
+  "linux-perf",
+  "elf-inspection",
+  "abi-and-calling-conventions",
+  "memory-model",
+  "concurrency-debugging",
+]

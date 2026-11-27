@@ -1,0 +1,13 @@
+# C / C++ systems profile. Extends the generic baseline with native
+# systems-programming skills. Build and test commands stay
+# project-configurable (set [[checks]] in .agentic/config.toml).
+
+name = "cpp"
+description = "C and C++ systems engineering, on top of the generic baseline."
+
+extends = "systems"
+
+# Added on top of the generic skills.
+skills = [
+  "modern-cpp",
+]

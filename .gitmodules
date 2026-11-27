@@ -1,0 +1,40 @@
+[submodule "docker"]
+	path = upstream/docker
+	url = https://github.com/docker/skills.git
+	branch = main
+[submodule "postgres"]
+	path = upstream/postgres
+	url = https://github.com/gburd/postgres-agent-skills.git
+	branch = main
+[submodule "low-level"]
+	path = upstream/low-level
+	url = https://github.com/mohitmishra786/low-level-dev-skills.git
+	branch = main
+[submodule "trailofbits"]
+	path = upstream/trailofbits
+	url = https://github.com/trailofbits/skills.git
+	branch = main
+[submodule "pocock"]
+	path = upstream/pocock
+	url = https://github.com/mattpocock/skills.git
+	branch = main
+[submodule "dss"]
+	path = upstream/dss
+	url = https://github.com/Data-System-School/agent-skills.git
+	branch = main
+[submodule "magnus"]
+	path = upstream/magnus
+	url = https://github.com/magnus919/agent-skills.git
+	branch = main
+[submodule "superpowers"]
+	path = upstream/superpowers
+	url = https://github.com/obra/superpowers.git
+	branch = main
+[submodule "sentry"]
+	path = upstream/sentry
+	url = https://github.com/getsentry/skills.git
+	branch = main
+[submodule "ste"]
+	path = upstream/ste
+	url = https://github.com/TheAngryByrd/simplified-technical-english-skill.git
+	branch = master

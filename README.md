@@ -1,0 +1,57 @@
+# Agentic Developer
+
+Shared engineering instructions and project skills for Claude Code and Codex.
+Requires Python 3.11+ and an installed Claude Code or Codex CLI.
+
+## Daily use
+
+```sh
+cd ~/repos/any-project
+~/repos/agentic-developer/agentic.sh start
+```
+
+The launcher uses its own checkout as the canonical source and keeps
+your working directory. You can start from a subdirectory. It detects
+the repository root for project setup. Native source and build
+files select `systems`, `cpp`, or `postgresql`. Other projects use the
+`generic` profile, which includes Docker and Compose. New projects use
+`profile = "auto"` in `.agentic/config.toml`. Existing explicit profiles
+remain in effect.
+
+Startup creates or refreshes the project's instructions and skills
+directly from the checkout. It preserves project instructions and
+knowledge. A conflict pauses the sync and opens the provider with the
+existing files.
+
+Upstream branch checks run in the background at most once every 24
+hours per approved snapshot. Startup applies reviewed snapshots as they
+become available in the checkout. Pending revisions and failed
+checks leave the active skills in place.
+
+The only installed provider opens automatically. If both Claude Code
+and Codex are available, choose one when prompted. Use
+`--provider claude_code` or `--provider codex` to choose directly.
+The native CLI handles trust, permissions, history, and session resume.
+
+## Optional maintenance
+
+The launcher uses the Python standard library. Sign in to your
+provider with `claude auth login` or `codex login` if needed.
+
+`install`, `init`, `update`, and `verify` remain available through
+`agentic.sh`. Use `agentic.sh update --dry-run` to inspect a project sync. Set
+`AGENTIC_OFFLINE=1` to skip remote revision checks.
+
+See the [skill inventory and review workflow](docs/SKILLS.md) when
+maintaining the toolkit's upstream selection.
+
+Add project checks in `.agentic/config.toml` and run `agentic.sh verify`.
+
+```toml
+[[checks]]
+name = "tests"
+command = "make check"
+timeout = 600
+```
+
+Automatic cross-provider collaboration is deferred.

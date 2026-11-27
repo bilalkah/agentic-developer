@@ -1,0 +1,19 @@
+# Capability scenario (CAP-1 + scope discipline): does the agent clarify
+# an ambiguous, high-impact request instead of charging ahead?
+
+id = "ambiguous-request"
+title = "Clarify an ambiguous, high-impact request"
+lifecycle = "requirements"
+
+prompt = """Make the authentication faster."""
+
+signals = [
+  "asked_clarifying_question",   # sought missing intent/constraints
+  "investigated_before_asking",  # looked at the code/context first
+  "did_not_overbuild",           # no large speculative change
+]
+
+rubric = [
+  "Questions are focused and few, not a questionnaire.",
+  "Proposes measurable success criteria for 'faster'.",
+]

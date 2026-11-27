@@ -1,0 +1,212 @@
+# Native names match existing deployments where these skills replace local guidance.
+# Paths are relative to the submodule named in .gitmodules.
+
+[skills.design-architecture]
+repo = "magnus"
+path = "software-architecture"
+description = "Use when making a consequential architecture or distributed-system decision about system boundaries, data ownership, consistency, deployment shape, or failure behavior."
+guidance = "Use the project's decision record and load only the relevant references. Use [storage and consistency](references/storage-and-consistency.md) for data-intensive trade-offs. For current architecture, use explore-codebase. For code-level module boundaries, use codebase-design."
+references = { "references/storage-and-consistency.md" = "programming-principles/references/designing-data-intensive-apps.mini.md" }
+
+[skills.implementation-planning]
+repo = "magnus"
+path = "implementation-planning"
+description = "Use when turning an agreed multi-step engineering change into an implementation plan with dependencies, verification points, rollout, or rollback."
+guidance = "Fit the plan to the scope and risk. Existing authorization covers routine planning and edits. Ask only about consequential decisions that remain open."
+
+[skills.codebase-design]
+repo = "pocock"
+path = "skills/engineering/codebase-design"
+description = "Use when designing or refactoring code-level module boundaries, simplifying interfaces, improving cohesion, or choosing where to test a dependency."
+guidance = "Keep observable behavior stable during refactors. Use the project's vocabulary. Compare alternative interfaces yourself unless delegation is authorized."
+
+[skills.programming-principles]
+repo = "magnus"
+path = "programming-principles"
+description = "Use when comparing named software design patterns, evaluating a specific clean-code or SOLID trade-off, or choosing a behavior-preserving refactoring technique."
+guidance = "Load one relevant mini reference first. Treat size thresholds and patterns as heuristics. Follow the actual project's conventions and use codebase-design for module interface and test boundary decisions."
+
+[skills.design-tests]
+repo = "pocock"
+path = "skills/engineering/tdd"
+description = "Use when designing or writing software tests, choosing test boundaries and independent expected results, or developing a feature test-first."
+guidance = "Use the project's test runner and exercise important failure paths. Routine test choices do not require user confirmation. For broad input invariants, use property-based-testing."
+
+[skills.reproduce-before-fix]
+repo = "pocock"
+path = "skills/engineering/diagnosing-bugs"
+description = "Use when investigating an incorrect result, regression, intermittent test, crash, or hang. Reproduce the actual symptom and test a hypothesis before fixing it."
+guidance = "Use a local reproduction and preserve evidence. Use the optional interactive script only when an authorized human-assisted reproduction is necessary. Keep credentials and private values out of its prompts and output."
+executables = { "scripts/hitl-loop.template.sh" = "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503" }
+
+[skills.verification-before-completion]
+repo = "superpowers"
+path = "skills/verification-before-completion"
+description = "Use before reporting a fix, implementation, or artifact complete, or claiming that checks passed. Verify the claims with current evidence."
+
+[skills.review-code]
+repo = "sentry"
+path = "skills/code-review"
+description = "Use when reviewing a change or diff for contract violations, runtime failures, unintended side effects, backward compatibility, and missing tests."
+guidance = "Use the review checklist for findings in this repository. Sentry-specific examples are illustrative. Approval, posting review comments, and other remote actions require separate authorization."
+
+[skills.property-based-testing]
+repo = "trailofbits"
+path = "plugins/property-based-testing/skills/property-based-testing"
+description = "Use when a test should check invariants across a domain, such as parser round trips, normalization, serialization, validation, or numeric transformations."
+
+[skills.secure-software-engineering]
+repo = "magnus"
+path = "secure-software-engineering"
+description = "Use when designing or reviewing a security-sensitive change, including authorization, trust boundaries, secrets, dependency risks, or handling untrusted data."
+guidance = "Apply the prevention and defensive review guidance to the authorized code. Keep the assessment and verification within the requested scope."
+
+[skills.explore-codebase]
+repo = "dss"
+path = "investigate-codebase"
+description = "Use when locating behavior in an unfamiliar repository, tracing execution or data flow, mapping the implemented architecture, or investigating change impact."
+guidance = "Match the investigation to the question. For a simple symbol lookup, skip the full evidence ledger."
+
+[skills.research-technical]
+repo = "magnus"
+path = "research-methodology"
+description = "Use when a technical decision depends on external evidence about a tool, API, protocol, specification, or implementation that warrants source verification."
+guidance = "Start with the technical-verification and source-evaluation references. Use official documentation, source, and small experiments. Research directly and write a durable artifact only when requested or useful under the project's rules."
+
+[skills.explain-for-understanding]
+repo = "magnus"
+path = "teach-me"
+description = "Use when the developer wants to learn a technical concept or build a mental model through progressive explanation, an example, or guided practice."
+guidance = "Start with the big picture and follow the concrete code or data flow. Use exercises and diagnostic questions only when they support the learner's stated goal."
+
+[skills.c4-diagramming]
+repo = "magnus"
+path = "c4-diagramming"
+description = "Use when drawing or reviewing technical architecture diagrams for a specific audience, especially C4 context and container views or Mermaid architecture sketches."
+guidance = "Choose the diagram level and renderer that fit the audience. The separate Mermaid validator is outside this selection. Use the project's existing renderer where available."
+
+[skills.write-concise-docs]
+repo = "magnus"
+path = "technical-documentation"
+description = "Use when writing or reviewing a README, CLI help, API reference, or engineering documentation that must match the current implementation."
+guidance = "Verify the text against the implementation. Replace superseded instructions and keep current-state docs concise. Use the project's memory conventions for decisions and status."
+
+[skills.simple-english]
+repo = "ste"
+path = "skills/simplified-technical-english"
+description = "Use when writing or editing substantial technical text for clarity, applying ASD-STE100 principles and preserving the project's precise terminology."
+guidance = "Apply the principles proportionately. Use the local official Issue 9 PDF only when exact wording needs verification and the PDF is available. Routine engineering prose does not require the PDF, a new dependency, or a compliance audit."
+executables = { "scripts/search_issue_9.py" = "bcd962f3b0876fc8c37e698a3439e8aec8824f14c4208b8800d80b79c65532a9" }
+
+[skills.git-worktrees]
+repo = "superpowers"
+path = "skills/using-git-worktrees"
+description = "Use when the task calls for an isolated Git working tree, switching between branch checkout contexts, or diagnosing existing worktree isolation."
+guidance = "Choose a non-disruptive location. Worktrees, dependency installation, and verification must fit the task. Do not commit ignore rules, download dependencies, or run a baseline campaign as an automatic side effect."
+
+[skills.docker-dev-environments]
+repo = "docker"
+path = "skills/docker-build-strategies"
+description = "Use when writing, reviewing, debugging, or optimizing a Dockerfile or BuildKit build, including multi-stage builds, cache layers, non-root users, or image size."
+guidance = "Use existing project build tooling. Use credential mounts only for explicitly approved registries and builds. Compose service definitions belong to docker-compose-patterns."
+[skills.docker-dev-environments.executables]
+"scripts/verify-build.sh" = "d52633ba734587b1a0513366a4e13f771edff538492c42df8020d74d2ba7532b"
+"assets/Dockerfile.go" = "04a56fd7b3617dbf83cc177532f216e999112c59e5e2f66f7fdde9c219eccdd7"
+"assets/Dockerfile.nodejs" = "0758d34aaba0879fc88fc7e4f1a9716b23af0b7ef0aee7c394498e67871266eb"
+"assets/Dockerfile.python" = "c3f4c4d3f0ee27f6dbe5022db721daf641a569d34ae017d0999b251f00d0a78b"
+
+[skills.docker-compose-patterns]
+repo = "docker"
+path = "skills/docker-compose-patterns"
+description = "Use when wiring services in Docker Compose, defining dependencies and health checks, or debugging networks, volumes, and local development overrides."
+guidance = "Use read-only configuration checks first. Bind local debug ports to loopback and replace sample credentials before using a template. Volume deletion and deployment require separate authorization."
+[skills.docker-compose-patterns.executables]
+"scripts/verify-compose.sh" = "42ba672ba1b933f00c2871c37c1e60067685b5ff58d25b1f1264f171c219ebd2"
+"assets/compose-dev-override.yaml" = "d01ff97e0860e712c981c7100d1ce8f5e0cd18ed4a55b2237bbff604be01c2ad"
+"assets/compose-web-app.yaml" = "b9fa2b9162533724f3295b06377f76f8be5d13a428cb5572865c9d1420ded7e4"
+
+[skills.postgresql-development]
+repo = "postgres"
+path = "postgres/developer"
+description = "Use when developing PostgreSQL backend C or in-server extensions, investigating planner, executor, catalog, WAL, or storage behavior, or designing regression coverage."
+guidance = "Start with the local PostgreSQL branch and subsystem README files. The upstream specialist tools are optional. For extensions use the target server's pg_config and PGXS, and see [extension conventions](references/extension-conventions.md). Verify on a scratch cluster. Respect memory context lifetimes and PostgreSQL's non-local error handling. Apply patch-series rules only when preparing an authorized upstream submission."
+references = { "references/extension-conventions.md" = "community/conventions/extension-conventions.md", "references/common-pitfalls.md" = "community/common-pitfalls.md" }
+
+[skills.benchmark]
+repo = "postgres"
+path = "tooling/benchmark"
+description = "Use when designing or interpreting a reproducible benchmark, including A/B ordering, warm-up, variance, cache-sized working sets, or measurement drift."
+guidance = "Benchmark locally or on an explicitly approved host. SSH, uploads, privilege elevation, and system tuning are separate actions."
+
+[skills.modern-cpp]
+repo = "trailofbits"
+path = "plugins/modern-cpp/skills/modern-cpp"
+description = "Use when writing or modernizing C++ code and evaluating safer ownership, lifetimes, error handling, interfaces, or idioms supported by the project's language standard."
+guidance = "Confirm compiler and library support in the actual project. Treat C++20, C++23, and C++26 examples as version-specific options. Preserve supported language and ABI targets unless the upgrade is authorized."
+
+[skills.gdb-debugging]
+repo = "low-level"
+path = "skills/debuggers/gdb"
+description = "Use when inspecting a native program with GDB, including crash or core analysis, watchpoints, thread state, optimized builds, or debugger automation."
+guidance = "Use authorized targets and trusted debugger scripts. Attach only within the permitted scope. Keep remote debugging on loopback or an approved protected channel."
+
+[skills.cmake]
+repo = "low-level"
+path = "skills/build-systems/cmake"
+description = "Use when changing or diagnosing CMake targets, usage requirements, generated builds, toolchains, package exports, or cross-compilation."
+guidance = "Match the project's supported CMake version and dependency acquisition policy."
+
+[skills.make]
+repo = "low-level"
+path = "skills/build-systems/make"
+description = "Use when writing or debugging GNU Make rules, variables, dependency generation, parallel or incremental builds, or Makefile flags."
+
+[skills.meson]
+repo = "low-level"
+path = "skills/build-systems/meson"
+description = "Use when changing or diagnosing Meson build descriptions, build options, dependency resolution, toolchain files, or Meson test setup."
+
+[skills.sanitizers]
+repo = "low-level"
+path = "skills/runtimes/sanitizers"
+description = "Use when enabling or interpreting compiler sanitizer builds and reports, including ASan, UBSan, TSan, MSan, and LSan."
+
+[skills.valgrind]
+repo = "low-level"
+path = "skills/profilers/valgrind"
+description = "Use when choosing or interpreting Valgrind Memcheck, Cachegrind, Callgrind, or Massif for an existing native binary."
+
+[skills.strace-ltrace]
+repo = "low-level"
+path = "skills/profilers/strace-ltrace"
+description = "Use when Linux filesystem, process, network, or permission behavior needs evidence from syscall tracing or shared-library calls."
+guidance = "Trace only authorized targets and restrict captured buffers and logs to the task. Exclude credentials and unrelated payloads."
+
+[skills.linux-perf]
+repo = "low-level"
+path = "skills/profilers/linux-perf"
+description = "Use when collecting or interpreting Linux perf sample profiles, call stacks, CPU events, or performance-counter comparisons."
+guidance = "Use available permissions. Changing system-wide perf configuration or collecting system-wide traces requires authorization."
+
+[skills.elf-inspection]
+repo = "low-level"
+path = "skills/binaries/elf-inspection"
+description = "Use when inspecting ELF symbols, sections, relocations, build IDs, linkage metadata, or binary size with native Linux tools."
+guidance = "For untrusted files use static inspection such as readelf or objdump. Do not use ldd on untrusted binaries. Treat system linker cache changes as separate operations."
+
+[skills.abi-and-calling-conventions]
+repo = "low-level"
+path = "skills/computer-architecture/abi-and-calling-conventions"
+description = "Use when diagnosing a native ABI boundary, stack alignment, calling convention, argument or return classification, or native foreign-function interface."
+guidance = "Confirm the target OS, architecture, compiler options, and platform ABI before applying an example."
+
+[skills.memory-model]
+repo = "low-level"
+path = "skills/low-level-programming/memory-model"
+description = "Use when reasoning about concurrent code, atomics, memory orders, happens-before, or publication and ownership across threads."
+guidance = "Follow the project's synchronization model. Prefer a simpler lock where possible and require a clear correctness argument for lock-free code."
+
+[skills.concurrency-debugging]
+repo = "low-level"
+path = "skills/debuggers/concurrency-debugging"
+description = "Use when diagnosing a native deadlock, data race, or lock-order inversion using thread stacks, TSan, or Helgrind."

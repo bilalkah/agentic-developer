@@ -1,0 +1,73 @@
+# Decisions
+
+Significant decisions and their rationale. Architecture-level decisions
+(AD-n) live in `docs/ARCHITECTURE.md`; this file records implementation
+choices made during development.
+
+## 2026-11-27 — M1 implementation choices
+
+**Managed-block hashing uses the *actual* body, not the declared marker
+hash.** When classifying a block on disk, we hash its current content
+rather than trusting the `sha256=` in the marker. A hand edit leaves the
+declared hash stale, so trusting it would let tampering pass as a safe
+update. (See `agentic/changeset.py::_disk_hash`.)
+
+**Recovery needs no journal — the manifest plus an idempotent re-run is
+enough.** The manifest records the last-written hash of every target and
+is committed last, after atomic per-file writes. A re-run after an
+interruption converges: files already written read as `unchanged`, files
+not yet written still match the manifest and are `update`, and a file
+the user changed meanwhile no longer matches the manifest and is kept as
+a `conflict`. An earlier journal was removed as unnecessary
+infrastructure; the manifest already distinguishes a partial toolkit
+write from a hand edit.
+
+**All writes are confined, atomic, and non-destructive.** Each write
+uses a unique temp file in the destination directory, with `fsync` and
+`os.replace` and a directory `fsync`. A target that resolves outside the
+project root is refused; a symlinked target is refused; `--dry-run`
+writes nothing. The toolkit never overwrites content it did not write.
+
+**Project config is TOML, read-only via `tomllib`.** `init` scaffolds a
+commented template once and never rewrites it; we avoid a TOML
+serialiser dependency. Matches Codex's own `config.toml` convention.
+
+**Isolation separates model-inference connectivity from tool-level
+network.** `IsolationPolicy` forbids disabling inference (the CLI can't
+run without it) while disabling MCP + web tools + shell egress. Clean
+`CODEX_HOME` clears MCP (verified, ARCHITECTURE §2.1).
+
+**Memory docs are developer-owned, outside the manifest.** The toolkit
+scaffolds missing memory documents but never tracks or overwrites them,
+so project knowledge is never clobbered by `update`.
+
+## 2026-11-27 — M2 capability model
+
+**One skill per capability; always-on judgment stays in the core
+standard.** The 11 engineering capabilities (CAP-1..11) are authored as
+skills loaded on demand, while scope/autonomy/communication judgment
+lives in the concise always-on `standards/core.md`. This keeps the
+per-task context small (AD-10) and lets providers select the right
+procedure by description.
+
+**Skill descriptions are the selection mechanism — they must be
+discriminating.** Each description opens with an imperative "Use …"
+trigger stating *when* it applies, enforced by a test. Verified that all
+11 are injected into Codex's native `<skills>` block, so selection is
+native (no custom router).
+
+**No metered fallback, ever.** The real baseline confirmed subscription
+auth for both providers; isolation provisions only the subscription
+credential into a clean `CODEX_HOME`. Codex isolation is complete;
+Claude's is partial (tracked for M4).
+
+## Daily startup and skill discovery
+
+`agentic start` selects one installed CLI and checks its native
+subscription status. It hands the terminal to that CLI in the project
+directory, so the provider manages workspace trust, permissions, and
+sessions.
+
+New Codex deployments use the documented `.agents/skills/` path.
+Existing deployments stay in `.codex/skills/` to preserve their files
+and avoid duplicate skills. The installed Codex recognizes both paths.

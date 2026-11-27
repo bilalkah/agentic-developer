@@ -1,0 +1,12 @@
+# PostgreSQL development profile. The backend is C, so this extends the
+# generic baseline with C systems skills, native debugging, and
+# PostgreSQL-specific kernel/extension guidance.
+
+name = "postgresql"
+description = "PostgreSQL core and extension development, on top of the generic baseline."
+
+extends = "systems"
+
+skills = [
+  "postgresql-development",
+]

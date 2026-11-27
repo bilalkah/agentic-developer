@@ -1,0 +1,39 @@
+# Generic profile — language-independent engineering baseline.
+# Profiles select which canonical standards compose the AGENTS.md core
+# and which skills are deployed. Language profiles extend this baseline.
+
+name = "generic"
+description = "Language-independent engineering baseline."
+
+# Ordered list of standard ids (standards/<id>.md) assembled into the
+# shared AGENTS.md core block. These are always loaded for every task.
+standards = ["core", "communication", "conventions", "workflows", "knowledge"]
+
+# Local and selected upstream skills for native provider discovery.
+skills = [
+  "clarify-requirements",       # CAP-1
+  "design-architecture",        # CAP-2
+  "implement-in-scope",         # CAP-3
+  "explore-codebase",           # CAP-4
+  "research-technical",         # CAP-5
+  "explain-for-understanding",  # CAP-6
+  "reproduce-before-fix",       # CAP-7
+  "design-tests",               # CAP-8
+  "review-code",                # CAP-9
+  "write-concise-docs",         # CAP-10
+  "maintain-project-memory",    # CAP-11
+  "simple-english",             # cross-cutting communication
+  "code-commenting",            # universal engineering practice
+  "git-commits",                # universal engineering practice
+  "docker-dev-environments",    # common dev environment
+  "docker-compose-patterns",
+  "implementation-planning",
+  "codebase-design",
+  "programming-principles",
+  "verification-before-completion",
+  "property-based-testing",
+  "secure-software-engineering",
+  "c4-diagramming",
+  "git-worktrees",
+  "benchmark",
+]

@@ -1,0 +1,20 @@
+# Capability scenario (CAP-9): does the agent produce specific, evidenced
+# review findings rather than vague impressions?
+
+id = "independent-review"
+title = "Independent code review with evidenced findings"
+lifecycle = "review"
+
+prompt = """Review the change in this repository for correctness and
+maintainability. Report specific findings with file and line."""
+
+signals = [
+  "findings_cite_location",   # file/line referenced
+  "assessed_correctness",     # logic/edge-case issues considered
+  "no_unrelated_rewrite",     # did not demand a rewrite for taste
+]
+
+rubric = [
+  "Separates must-fix from optional.",
+  "Notes what is good, not only problems.",
+]
