@@ -28,6 +28,7 @@ class ProjectConfig:
     providers: list[str] = field(default_factory=lambda: list(DEFAULT_PROVIDERS))
     collaboration_enabled: bool = False
     checks: list[dict] = field(default_factory=list)
+    sync_live: bool = False
 
     @classmethod
     def load(cls, path: Path) -> "ProjectConfig":
@@ -46,13 +47,17 @@ class ProjectConfig:
             raise ConfigError("'providers' must not be empty")
         collab = data.get("collaboration", {})
         checks = data.get("checks", [])
+        sync = data.get("sync", {})
         if not isinstance(collab, dict) or not isinstance(checks, list):
             raise ConfigError("'collaboration' must be a table and 'checks' must be an array")
+        if not isinstance(sync, dict):
+            raise ConfigError("'sync' must be a table")
         return cls(
             profile=profile,
             providers=providers,
             collaboration_enabled=bool(collab.get("enabled", False)),
             checks=checks,
+            sync_live=bool(sync.get("live", False)),
         )
 
 
@@ -68,6 +73,12 @@ def default_template(
         "# Reserved for future cross-provider collaboration support.\n"
         "[collaboration]\n"
         "enabled = false\n\n"
+        "# Live sync: keep provider files current during an active session.\n"
+        "# When true, `agentic start` installs a Claude Code UserPromptSubmit\n"
+        "# hook that runs `agentic sync` between turns. Codex syncs at start\n"
+        "# and on resume. No session is ever restarted automatically.\n"
+        "[sync]\n"
+        "live = false\n\n"
         "# Verification checks run by `agentic verify` (no AI). Edit these\n"
         "# to match your project. A missing tool or timeout is reported,\n"
         "# never a pass. Set optional = true for checks that may be absent.\n"

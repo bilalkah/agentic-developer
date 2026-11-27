@@ -51,6 +51,34 @@ def source_version(root: Path) -> str:
     return version.read_text("utf-8").strip() if version.is_file() else __version__
 
 
+# Dirs that feed rendering; a change in any of them is a content change.
+_FINGERPRINT_DIRS = ("standards", "skills", "profiles", "upstream-skills")
+
+
+def content_fingerprint(root: Path) -> str:
+    """A short content hash of the canonical source.
+
+    Based on file contents (not mtimes) so it only changes when the
+    standards/skills/profiles actually change — this lets `agentic sync`
+    skip work when nothing moved.
+    """
+    digest = hashlib.sha256()
+    for name in _FINGERPRINT_DIRS:
+        base = root / name
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            relative = path.relative_to(root)
+            if "__pycache__" in relative.parts or path.suffix in {".pyc", ".pyo"}:
+                continue
+            if path.is_file() and not path.is_symlink():
+                digest.update(relative.as_posix().encode("utf-8"))
+                digest.update(b"\0")
+                digest.update(path.read_bytes())
+                digest.update(b"\0")
+    return digest.hexdigest()[:16]
+
+
 def _validate_snapshot(root: Path) -> None:
     if not _has_content(root):
         raise SourceError(f"no canonical content under {root}")

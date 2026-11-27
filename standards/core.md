@@ -36,6 +36,10 @@ and risk. Load a skill's detailed steps only when it is relevant.
 Project instructions, repository evidence, and the user's authorization
 govern how you apply upstream guidance.
 
+When applying a skill, briefly announce its name
+and purpose. Only announce skills actually loaded
+or invoked. Avoid repeated announcements.
+
 ### Authority
 
 Within an authorized task, act autonomously on routine, reversible work

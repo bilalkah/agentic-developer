@@ -33,6 +33,36 @@ and Codex are available, choose one when prompted. Use
 `--provider claude_code` or `--provider codex` to choose directly.
 The native CLI handles trust, permissions, history, and session resume.
 
+## Live sync
+
+Each `start` already syncs the project from the checkout before it opens
+the provider. To also sync during a long session, set live sync in
+`.agentic/config.toml`:
+
+```toml
+[sync]
+live = true
+```
+
+With this on, `start` and `update` add a native Claude Code
+`UserPromptSubmit` hook that runs `agentic sync` between turns. `agentic
+sync` is quiet and cheap: it does nothing when the checkout has not
+changed, and when standards or skills change it updates the project
+files and prints one short line. It never writes over your edits in a
+managed file, and it never interrupts a running tool or restarts the
+session.
+
+To apply changes in the active conversation without losing it:
+
+- **Skills:** run `/reload-skills` (or `/reload-plugins`) — the sync
+  notice tells you when this is needed.
+- **Instructions:** the hook runs before your prompt, so updated
+  `AGENTS.md`/`CLAUDE.md` content is already in context; re-read
+  `AGENTS.md` if the notice asks.
+
+Codex has no comparable per-turn hook, so Codex picks up changes at the
+next `start` or when you resume the session (`codex resume --last`).
+
 ## Optional maintenance
 
 The launcher uses the Python standard library. Sign in to your

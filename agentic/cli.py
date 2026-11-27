@@ -8,7 +8,7 @@ from dataclasses import replace
 from pathlib import Path
 from tomllib import TOMLDecodeError
 
-from . import __version__, sources, updates
+from . import __version__, hooks, sources, sync, updates
 from .changeset import ChangeSet, PathEscapeError, WriteSpec, write_atomic
 from .config import (
     AUTO_PROFILE,
@@ -69,6 +69,15 @@ def _plan_or_apply(cs: ChangeSet, specs: list[WriteSpec], *,
     return 0
 
 
+def _maybe_install_hooks(project: Path, cfg: ProjectConfig, out) -> None:
+    """Install the live-sync hook when the project opted in."""
+    if not cfg.sync_live or "claude_code" not in cfg.providers:
+        return
+    if hooks.ensure_claude_hook(project):
+        print("Live sync enabled: added a Claude Code sync hook "
+              "(.claude/settings.json).", file=out)
+
+
 # ----------------------------------------------------------------- commands
 def cmd_install(args, out) -> int:
     dest = sources.install()
@@ -105,6 +114,7 @@ def cmd_init(args, out) -> int:
         mem = MemoryManager(project).scaffold()
         if mem.created:
             print(f"Scaffolded memory: {', '.join(mem.created)}", file=out)
+        _maybe_install_hooks(project, cfg, out)
     return rc
 
 
@@ -118,8 +128,39 @@ def cmd_update(args, out) -> int:
     cfg = ProjectConfig.load(cfg_path)
     _, specs = _render_specs(project, source_root, cfg)
     cs = ChangeSet(project, source_version=sources.source_version(source_root))
-    return _plan_or_apply(cs, specs, dry_run=args.dry_run,
-                          overwrite_conflicts=args.overwrite_conflicts, out=out)
+    rc = _plan_or_apply(cs, specs, dry_run=args.dry_run,
+                        overwrite_conflicts=args.overwrite_conflicts, out=out)
+    if not args.dry_run:
+        _maybe_install_hooks(project, cfg, out)
+    return rc
+
+
+def cmd_sync(args, out) -> int:
+    """Quiet, change-detected sync for live sessions (hook-friendly).
+
+    Best-effort: it never fails a running session, and prints only when
+    it actually applied an update or paused for a conflict.
+    """
+    project = Path(args.path).resolve()
+    try:
+        result = sync.sync_project(project, _render_specs)
+    except (ConfigError, TOMLDecodeError, sources.SourceError, OSError,
+            PathEscapeError, ValueError):
+        return 0
+    if result.conflict:
+        print("Agentic: live sync paused — your edits in managed files are kept. "
+              "Run `agentic update` to review.", file=out)
+    elif result.applied:
+        # Prefer native in-session reloads so the conversation is kept.
+        actions = []
+        if result.skills_changed:
+            actions.append("run /reload-skills to load updated skills")
+        if result.instructions_changed:
+            actions.append("re-read AGENTS.md for updated instructions")
+        hint = "; ".join(actions) if actions else "no action needed"
+        print(f"Agentic: synced {result.profile} ({result.count} file(s)). "
+              f"To apply without restarting: {hint}.", file=out)
+    return 0
 
 
 def _prepare_start(project: Path, out) -> None:
@@ -147,6 +188,7 @@ def _prepare_start(project: Path, out) -> None:
         print(f"Initialized Agentic Developer ({profile}).", file=out)
     elif report.written_paths or report.removed_paths:
         print(f"Updated project instructions and skills ({profile}).", file=out)
+    _maybe_install_hooks(project, cfg, out)
 
 
 def cmd_start(args, out) -> int:
@@ -209,6 +251,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--path", default=".", help="project directory")
     sp.add_argument("--provider", choices=available_providers(), help="skip the provider prompt")
     sp.set_defaults(func=cmd_start)
+
+    sp = sub.add_parser("sync", help="quietly re-sync if the toolkit changed (for live hooks)")
+    sp.add_argument("--path", default=".", help="project directory")
+    sp.set_defaults(func=cmd_sync)
 
     sp = sub.add_parser("verify", help="run configured quality checks (no AI)")
     sp.add_argument("--path", default=".", help="project directory")

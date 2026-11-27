@@ -4,6 +4,28 @@ Significant decisions and their rationale. Architecture-level decisions
 (AD-n) live in `docs/ARCHITECTURE.md`; this file records implementation
 choices made during development.
 
+## 2026-11-28 — Live sync reuses native hooks and reloads
+
+**Live sync is a hook that runs `agentic sync`, not a daemon.** During a
+session, a native Claude Code `UserPromptSubmit` hook runs `agentic
+sync` between turns (never during tool execution). `sync` is `update`
+with a content fingerprint so it skips work when the checkout is
+unchanged — no polling, no network, no repeated writes. This adds no new
+process, dependency, or conversation manager.
+
+**New skills load with `/reload-skills`; instructions refresh through
+the hook context.** Verified: `/reload-skills` and `/reload-plugins` are
+in-session slash commands, and there is no CLI flag to reload
+`AGENTS.md`/`CLAUDE.md`. So the sync notice tells the developer to run
+`/reload-skills` for changed skills, and the hook's stdout (injected into
+the model's context before each prompt) carries changed instructions.
+Both keep the active conversation; we never restart a session. Verified
+the hook fires with a real `claude -p` run.
+
+**Codex has no verifiable per-turn hook, so it syncs at start/resume.**
+We do not claim a Codex live hook we cannot verify. Both providers stay
+independently usable.
+
 ## 2026-11-27 — M1 implementation choices
 
 **Managed-block hashing uses the *actual* body, not the declared marker
