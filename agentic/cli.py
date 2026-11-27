@@ -69,13 +69,19 @@ def _plan_or_apply(cs: ChangeSet, specs: list[WriteSpec], *,
     return 0
 
 
-def _maybe_install_hooks(project: Path, cfg: ProjectConfig, out) -> None:
-    """Install the live-sync hook when the project opted in."""
-    if not cfg.sync_live or "claude_code" not in cfg.providers:
+def _configure_claude(project: Path, cfg: ProjectConfig) -> None:
+    """Apply the toolkit's native Claude settings (silent, idempotent).
+
+    Always turns off commit co-author attribution (matching the shared
+    commit conventions). Adds the live-sync hook when live sync is on
+    (the default). The only notices the developer sees are when `agentic
+    sync` actually applies an update.
+    """
+    if "claude_code" not in cfg.providers:
         return
-    if hooks.ensure_claude_hook(project):
-        print("Live sync enabled: added a Claude Code sync hook "
-              "(.claude/settings.json).", file=out)
+    hooks.disable_coauthor(project)
+    if cfg.sync_live:
+        hooks.ensure_claude_hook(project)
 
 
 # ----------------------------------------------------------------- commands
@@ -114,7 +120,7 @@ def cmd_init(args, out) -> int:
         mem = MemoryManager(project).scaffold()
         if mem.created:
             print(f"Scaffolded memory: {', '.join(mem.created)}", file=out)
-        _maybe_install_hooks(project, cfg, out)
+        _configure_claude(project, cfg)
     return rc
 
 
@@ -131,7 +137,7 @@ def cmd_update(args, out) -> int:
     rc = _plan_or_apply(cs, specs, dry_run=args.dry_run,
                         overwrite_conflicts=args.overwrite_conflicts, out=out)
     if not args.dry_run:
-        _maybe_install_hooks(project, cfg, out)
+        _configure_claude(project, cfg)
     return rc
 
 
@@ -188,7 +194,7 @@ def _prepare_start(project: Path, out) -> None:
         print(f"Initialized Agentic Developer ({profile}).", file=out)
     elif report.written_paths or report.removed_paths:
         print(f"Updated project instructions and skills ({profile}).", file=out)
-    _maybe_install_hooks(project, cfg, out)
+    _configure_claude(project, cfg)
 
 
 def cmd_start(args, out) -> int:

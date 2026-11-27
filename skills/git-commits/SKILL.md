@@ -16,13 +16,15 @@ Apply when committing changes or preparing a commit message.
 
 ## Write the message
 
-- **Subject:** imperative mood, about 50 characters or fewer, no
-  trailing period. `Fix off-by-one in ring buffer wrap`.
-- **Blank line**, then a **body** wrapped near 72 columns.
-- The body explains **why** — the problem, the cause, the reason for
-  this approach, and any consequence or trade-off. Do not just restate
-  the diff.
-- Reference an issue or decision when relevant.
+- **Subject:** a short, clear, imperative line, about 50 characters or
+  fewer, no trailing period. `Fix off-by-one in ring buffer wrap`.
+- **Body is optional.** Add one only when the subject is not enough.
+- Keep the body to **one to three short sentences** that explain **why**
+  the change exists — the problem or reason, not a restatement of the
+  diff.
+- **Do not** include implementation reports, test summaries, or file
+  inventories unless one is essential to understanding the change.
+- **Do not** add AI attribution or co-author trailers.
 - Follow the project's existing convention if it has one (for example
   Conventional Commits: `fix:`, `feat:`).
 
@@ -38,6 +40,5 @@ Apply when committing changes or preparing a commit message.
 Fix off-by-one in ring buffer wrap
 
 The index wrapped one slot early, so the oldest entry was dropped
-under load. Compare against capacity, not capacity - 1. Adds a
-regression test that fills and wraps the buffer.
+under load.
 ```

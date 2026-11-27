@@ -17,6 +17,28 @@ def test_config_template_roundtrips(tmp_path: Path):
     assert cfg.profile == "generic"
     assert cfg.providers == ["claude_code", "codex"]
     assert cfg.collaboration_enabled is False
+    # Live sync is on by default; the template leaves `live` commented.
+    assert cfg.sync_live is True
+
+
+def test_sync_live_defaults_on_without_preference(tmp_path: Path):
+    p = tmp_path / "config.toml"
+    p.write_text('profile = "generic"\nproviders = ["codex"]\n')  # no [sync]
+    assert ProjectConfig.load(p).sync_live is True
+
+
+def test_explicit_sync_opt_out_is_preserved(tmp_path: Path):
+    p = tmp_path / "config.toml"
+    p.write_text('profile = "generic"\nproviders = ["codex"]\n'
+                 "[sync]\nlive = false\n")
+    assert ProjectConfig.load(p).sync_live is False
+
+
+def test_explicit_sync_opt_in(tmp_path: Path):
+    p = tmp_path / "config.toml"
+    p.write_text('profile = "generic"\nproviders = ["codex"]\n'
+                 "[sync]\nlive = true\n")
+    assert ProjectConfig.load(p).sync_live is True
 
 
 def test_config_rejects_bad_providers(tmp_path: Path):

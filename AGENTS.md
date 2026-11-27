@@ -69,6 +69,19 @@
 - Maintain architecture and progress documentation.
 - Keep documentation synchronized with implementation.
 
+## Comments and commit messages
+
+- Comments explain why, not what. Keep them short and correct, and do
+  not restate the code.
+- Commit subject: short, clear, imperative; about 50 characters; no
+  trailing period.
+- A commit body is optional. When needed, keep it to one to three short
+  sentences that explain why the change exists.
+- Do not include implementation reports, test summaries, or file
+  inventories unless one is essential.
+- Do not add AI attribution or co-author trailers.
+- Commit or push only when the developer asks.
+
 ## Human Understanding
 
 - The developer must understand significant changes.

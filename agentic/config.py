@@ -28,7 +28,7 @@ class ProjectConfig:
     providers: list[str] = field(default_factory=lambda: list(DEFAULT_PROVIDERS))
     collaboration_enabled: bool = False
     checks: list[dict] = field(default_factory=list)
-    sync_live: bool = False
+    sync_live: bool = True  # on unless the project explicitly opts out
 
     @classmethod
     def load(cls, path: Path) -> "ProjectConfig":
@@ -57,7 +57,10 @@ class ProjectConfig:
             providers=providers,
             collaboration_enabled=bool(collab.get("enabled", False)),
             checks=checks,
-            sync_live=bool(sync.get("live", False)),
+            # Live sync is on by default. A project opts out only by
+            # setting live = false explicitly; an absent key adopts the
+            # default, so existing projects pick it up automatically.
+            sync_live=bool(sync.get("live", True)),
         )
 
 
@@ -73,12 +76,13 @@ def default_template(
         "# Reserved for future cross-provider collaboration support.\n"
         "[collaboration]\n"
         "enabled = false\n\n"
-        "# Live sync: keep provider files current during an active session.\n"
-        "# When true, `agentic start` installs a Claude Code UserPromptSubmit\n"
-        "# hook that runs `agentic sync` between turns. Codex syncs at start\n"
-        "# and on resume. No session is ever restarted automatically.\n"
+        "# Live sync keeps provider files current during an active session\n"
+        "# and is ON by default: `agentic start`/`update` install a Claude\n"
+        "# Code UserPromptSubmit hook that runs `agentic sync` between turns.\n"
+        "# Codex syncs at start and on resume. No session is ever restarted\n"
+        "# automatically. To opt out, uncomment the line below.\n"
         "[sync]\n"
-        "live = false\n\n"
+        "# live = false\n\n"
         "# Verification checks run by `agentic verify` (no AI). Edit these\n"
         "# to match your project. A missing tool or timeout is reported,\n"
         "# never a pass. Set optional = true for checks that may be absent.\n"
