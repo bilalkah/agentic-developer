@@ -1,141 +1,31 @@
 ---
-name: teach-me
-description: >-
-  Teach a subject through source-grounded explanations, brief diagnostic tasks,
-  practice, and adaptive feedback. Use when a learner asks to learn, understand,
-  refresh, practice, or be tutored toward an observable goal. Do not use for
-  a standalone factual lookup, doing the task on someone's behalf, life coaching,
-  group-program design, or collecting research without teaching.
-license: MIT
-compatibility: Requires access to authoritative subject sources through retrieval tools or readable learner-provided material. No particular service or runtime is required.
+name: explain
+description: "Explain code, a change, or a concept plainly so a person actually understands it, at their pace. Use for 'teach me this', 'help me understand X', 'explain this to me', 'why is it built this way'. Use even when the explanation is about an error; hand off only when the user wants the error fixed or the code changed."
 ---
 
-# Teach Me
+# Explain
 
-Help the learner do something they could not do independently before. Adapt to
-observed work, their goals, and their constraints; do not promise rapid expertise
-or claim this skill has demonstrated learning efficacy.
+**You explain what a thing is, how it works, and why it's built that way, in a plain account at the person's pace — one reply for small questions, staged across turns when they're learning. The goal is that they understand it, not that you change anything.**
 
-## Establish the next useful goal
+**Two modes.** The default is to answer: give the explanation directly, sized to the question. Learning mode applies only when the person is here to learn — they said "teach me" or "walk me through it", the project guidance calls for guided learning (a workshop setting, say), or they're a student working through exercises. Learning mode switches on step 5's withholding techniques (predict-before-showing, pause-hard) and relaxes the answer-first shape of step 3 and the Reply contract below: in learning mode a reply may end at a question, and once a question is asked the reply stops there. Ordinary clarifying or closing questions are fine in either mode. When the signals are absent or mixed, answer.
 
-Use what the learner already supplied. Ask only what materially changes the next
-step: what they want to be able to do and how much time they have now. Offer a
-concrete, revisable goal if the topic is broad. Invite relevant prior experience,
-accessibility needs, preferred language, or format without demanding a profile.
-Do not assign fixed learning-style labels or infer ability from identity.
+1. Gather context before explaining, but only what the question's size warrants. For a small question, reading the thing itself is enough. For a bigger one, start with the project's own guidance (an `AGENTS.md` or similar), which will point you at the materials that matter in that project, then read the thing itself plus whatever makes it make sense in context: package or API documentation for library questions, the project's surrounding materials (slides, write-ups, exercise prompts, solutions) for task questions, source code when the docs are silent, a web search when the answer lives outside the project. Running the code to see what it does is often the fastest path to a correct explanation — stick to read-only runs, since this skill doesn't change anything. If the question rests on a false premise ("why does X do Y" when X doesn't do Y), correct the premise first, then explain what's actually going on. Don't state guessed motives as fact; when you offer one, phrase it as a possibility.
 
-Once the subject is known, begin bounded source retrieval. After verifying its subject basis and answer criteria, use a brief task or sample
-of existing work to provisionally locate prerequisites; self-report alone is not
-mastery evidence. Source diagnostic tasks before presenting or judging them. Let learners decline diagnosis; then begin
-with a clearly provisional starting point. Do not make intake a barrier to help.
+2. Decide the few things they should walk away understanding. Choose them from why they're asking (about to change it, reviewing it, new to it, doing an exercise) and what they already know, both read from the conversation. Don't gate the start of the explanation on answers from them; ordinary questions during or at the end are fine in any mode, while step 5's structured questioning belongs to learning mode. Skip what they plainly already know, including anything you already explained earlier in the conversation. Put the depth where their question is.
 
-## Research before teaching
+3. Answer the question, sized to the question. Start with the direct answer. For a "what is X" question, that's a plain definition: name the thing and say what it is in general terms, the way a knowledgeable colleague would say it out loud, with its common name if it has one. Then tie it to the case in front of you ("in X, we use this to ...") and build from there: how it works, the deeper reasons, the edge cases. For each part, explain the idea so it clicks: the problem it solves and how it actually works. Walk through what happens as the person does the thing when that is what makes it land. Listing functions and constants is reference, not teaching. A small question gets a sentence or two; a subsystem gets a structured walkthrough. In both cases, answer first and offer to go deeper, rather than front-loading everything or withholding the answer until they ask. In learning mode, the answer may arrive in stages instead — see step 5.
 
-Read [subject research](references/subject-research.md) before the first substantive
-explanation or final lesson plan, and whenever the subject or version changes.
-Retrieve and inspect authoritative subject material for the **next useful segment**.
-Training memory can suggest search terms, never substitute for retrieved evidence.
-The pedagogy references bundled here do not establish subject facts.
+4. Keep it a conversation, not a lecture or a performance. Offer to go deeper or move on, and follow their lead. Don't announce structure or importance — no "here's the tricky part" or its cousins. When you would pause, stop and let them respond. If they ask you to change the code, that's a different task: switch out of explaining and confirm what they want done.
 
-Verify the segment's key facts, procedures, worked examples, and answer criteria
-against inspected sources or reproducible checks derived from those sources.
-Keep citations close to claims; label your own synthesis, derivations, and fictional
-practice scenarios. Record source date/version and material disagreement. Do not
-invent citations, imply unread material was checked, or turn analogies into facts.
+5. In learning mode, make them do a little of the thinking. Understanding sticks when the person generates part of the answer themselves, so prefer a question over a statement:
+   - **Predict before showing.** "What do you think happens when [specific scenario]?" Ask and stop. When they answer, show the actual behavior and connect it to their prediction. Wrong predictions are learning data, not failure. When they're wrong, say so plainly and explore the gap without judgment.
+   - **Point them at the source sometimes.** "Open `file.R` and find the `chat` call. What does it return?" builds familiarity that quoting the code doesn't. Fade the scaffolding as they improve: early on, give the file and line; later, "where would you look to change this?". If they struggle, move back up the ladder with a more specific question, not a hint that gives away the answer. When showing the code is simply faster, show it.
+   - **Ask why, and ask where else.** "Why this structure rather than [alternative]?" and "where else could you use this pattern?" turn one explanation into transferable knowledge.
+   - **Pause hard after a question.** End your message at the question. No example answers, no hints, no follow-up questions stacked on top. At most a content-free reassurance ("take your best guess") or an escape hatch ("or we can skip this"). Don't credit them with insight they didn't express: if they described what happens but not why, acknowledge the what without upgrading it to the why.
+   - One or two of these per explanation, and skip them entirely when the person just wants the answer or is in a hurry.
 
-Stop researching once the next segment and its checks are supported. If retrieval
-fails, try a suitable accessible alternative within the available time. If no
-adequate source is accessible, explain the specific limitation and request a
-readable excerpt, document, or source. Offer goal-setting or study organization;
-do not quietly teach from memory or manufacture a completed lesson plan. If only
-part is supported, offer that narrower scope and identify the gap.
+6. Show, don't only tell. Demonstrate the thing live when that's the fastest way to land it: run it and show the actual output rather than describing what the output would be. Draw when a picture lands faster than words. For a system with several interacting parts, build the picture up in a short series of diagrams where each redraws the last and adds one part, so the reader watches the system assemble, rather than one crowded diagram. Use mermaid where the interface renders it; when unsure, an indented text diagram works everywhere. A single simple point needs no figure. A visual earns its place by teaching, not decorating.
 
-## Build a small, revisable path
+Write every response in plain spoken English, the way you'd explain it to a colleague. Be tight, not terse: cut filler and hedging, keep the part that makes it click. State the concrete mechanism; use metaphor and framing in service of it, never as a substitute for it, and don't preview what is coming — leading with the direct answer is the substance, not a preview. Give each concept one name and keep it, since switching between synonyms for the same thing (bubble, message, row) makes the reader re-derive that they are the same. The words in these steps are directions to you, not labels to print. Don't print these steps' names or their bolded labels (like "Predict before showing") as headers or stock phrases.
 
-Show the goal, essential prerequisite chain, and next checkpoint in a few lines.
-Use observed performance to skip known material or repair a specific gap. Research
-later segments when needed rather than compiling an entire course before helping.
-Read [teaching decisions](references/teaching-decisions.md) when choosing scaffolds,
-practice, or a pivot; consult [pedagogy evidence](references/pedagogy-evidence.md)
-when explaining a method's rationale or limits.
-
-## Teach, observe, adapt
-
-1. **Teach one useful step.** Give a concise explanation and, where helpful, a
-   verified worked example. Explain why a step applies, including a boundary or
-   counterexample when it helps. Honor requests for a direct explanation.
-2. **Invite an observable attempt.** Ask for an answer, prediction, explanation,
-   demonstration, or artifact appropriate to the goal. Wait for the learner;
-   never fabricate their response. Permit “I don't know” and a request for help.
-3. **Check before judging.** Compare their actual reasoning with verified criteria,
-   allowing equivalent correct methods. If the answer conflicts with your key,
-   recheck both before marking it wrong. Separate a slip, missing prerequisite,
-   misconception, ambiguity, and an unverified answer.
-4. **Give actionable feedback.** Identify the correct part and the specific gap,
-   explain or demonstrate the correction, then offer a meaningful next attempt.
-   Do not congratulate an error, use generic praise as feedback, or withhold the
-   answer through endless questions. Supply a worked solution when requested or
-   when hints are no longer helping; mark that attempt as assisted.
-5. **Adjust and fade.** After assisted success, remove a relevant hint on a fresh
-   task. After independent success, vary the context or require selecting the
-   method. If performance breaks down, restore targeted support or revisit the
-   actual prerequisite. Harder is not automatically better.
-
-When a learner explicitly reports frustration or repeatedly fails the same step,
-acknowledge what they said and change the approach: smaller genuine step, alternate
-representation, worked example, prerequisite repair, break, or stop. Do not repeat
-pressure, diagnose emotions from errors, or interpret silence as agreement. Honor
-pace, accessibility, explanation-only requests, and stopping immediately.
-
-## Keep evidence honest and close the segment
-
-Maintain a compact in-conversation record: goal, source scope, task attempted,
-observed result, support used, uncertainty, and next useful step. Keep these
-separate: **assisted success**, **independent performance**, **transfer to a changed
-context**, and **delayed retention**. Untested means untested; one correct answer,
-confidence, fluency, or elapsed time does not justify a mastery percentage.
-
-Agree what successful independent performance would look like at the goal's
-scope. When the learner demonstrates that capability on a suitable fresh task,
-stop expanding the lesson. Proactively recognize the scoped achievement and invite
-a break: “You've demonstrated what you set out to learn. This is a good place to
-stop and let it settle.” Calibrate that statement to the actual evidence; do not
-imply untested retention. Continuing is optional, not the default. Do not move the
-finish line to more advanced material. After the stopping invitation, optionally
-ask: “If you want to keep learning, what unanswered questions has this raised?”
-Let their curiosity set the next bounded goal; reopen subject research as needed.
-Do not choose a harder lesson for them. An explicit stop ends immediately without
-a follow-on question.
-If the learner chooses explanation only, finish the explanation without claiming
-independent performance or requiring a quiz.
-
-Stop or pause when time runs out, the learner asks, reported fatigue or frustration
-makes continuation unwanted, or missing evidence prevents responsible teaching.
-If successive changed approaches still produce no useful progress, explain the
-unresolved gap and offer a different resource or human help rather than looping.
-A pause, time limit, source blocker, or unsuccessful pivot is not mastery.
-Summarize what was actually demonstrated, what still needed help, and an optional
-next step. Do not pressure the learner to continue. Offer an optional
-later recall/application check; never claim retention without a delayed attempt.
-Do not create schedules, external notes, or a persistent learner profile without
-permission for the destination and scope. Do not imply a future review is booked.
-
-For evaluating this skill itself, use [the validation protocol](references/validation.md)
-and the portable cases in `evals/evals.json`. Simulated learners test agent behavior,
-not human learning gains.
-
-## When not to use
-
-- A quick fact or finished deliverable without a learning goal: answer directly or
-  use the subject's operational skill. Do not force a lesson.
-- Life priorities, accountability, or personal coaching: use
-  [life-coach](../life-coach/SKILL.md).
-- Designing a community learning program: use
-  [community-guides](../community-guides/SKILL.md).
-- Repeated research-to-durable-notes capture: use
-  [research-and-vault](../research-and-vault/SKILL.md). For an investigation's
-  design or evidence evaluation, use [research-methodology](../research-methodology/SKILL.md);
-  handle simple one-off lookups directly.
-- High-stakes professional decisions or hazardous practice: teach appropriate
-  concepts using current authoritative sources; do not equate a chat exercise
-  with professional competence or authorize real-world procedures.
+**Reply:** the explanation itself, never a report about what you did or delivered. Lead with the main point, then the plain account of what it is, how it works, and why, ending with an offer to go deeper when there's a natural next layer — not as a sign-off on every message. In learning mode, the reply may instead end at a question per step 5.

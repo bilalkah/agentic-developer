@@ -46,10 +46,11 @@ entry point links to the original skill and loads references on demand.
 | --- | --- | --- | --- |
 | Technical research | `research-technical` | Magnus `research-methodology` | Source evaluation and technical verification references help tie claims to primary sources or reproductions. |
 | Codebase exploration, navigation, tracing, current architecture | `explore-codebase` | Data System School `investigate-codebase` | Gives a repository map, a thin execution slice, and separate static, runtime, and inferred evidence. |
-| Technical teaching and progressive explanation | `explain-for-understanding` | Magnus `teach-me` | Starts from the learner's goal and uses examples, small exercises, and feedback as needed. |
+| Technical concepts, code, architecture, and guided learning | `explain-for-understanding` | Posit `explain` | Gives the answer first, then traces how the parts interact using the relevant code or an example. Uses predictions and feedback for guided practice. |
+| Engineering reports and articles | `technical-blog-writing` | RealAdarsh `technical-blog-writing` | Provides patterns for deep dives, before-and-after changes, decisions, experiments, benchmarks, and postmortems. Connects the method and evidence to trade-offs and lessons. |
 | Technical diagrams | `c4-diagramming` | Magnus | Uses audience and scope to choose a C4 level or Mermaid rendering and checks labels, direction, and accessibility. |
 | Simplified Technical English | `simple-english` | Jimmy Byrd `simplified-technical-english` | Issue 9 guidance, vocabulary and writing references, and optional lookup against a locally provided official PDF. |
-| Technical and current-state documentation | `write-concise-docs` | Magnus `technical-documentation` | Covers reader tasks, quickstarts, CLI contracts, and keeping published instructions aligned with implementation. |
+| Maintained developer and release documentation | `write-concise-docs` | Vercel `technical-writer` | Uses task, concept, reference, troubleshooting, migration, and release patterns. Checks behavior against the target version and explains what changes for the reader. |
 | Code comments | `code-commenting` | Local | Preserves the preference for short comments about rationale, constraints, and invariants. |
 | Git worktrees and commit messages | `git-worktrees`, `git-commits` | Superpowers `using-git-worktrees`, local | Isolated checkouts and concise, imperative subjects with the reason for each commit. |
 | Project knowledge and resumption | `maintain-project-memory` | Local | Reconciles Markdown decisions and progress with the working tree, without an external memory service. |
@@ -68,6 +69,9 @@ entry point links to the original skill and loads references on demand.
 | [Superpowers](https://github.com/obra/superpowers) | `upstream/superpowers` | MIT |
 | [Sentry](https://github.com/getsentry/skills) | `upstream/sentry` | Apache-2.0 |
 | [Jimmy Byrd](https://github.com/TheAngryByrd/simplified-technical-english-skill) | `upstream/ste` | MIT |
+| [Posit workshop by Garrick Aden-Buie and Sara Altman](https://github.com/posit-conf-2026/llms) | `upstream/posit` | CC BY-SA 4.0 |
+| [RealAdarsh](https://github.com/RealAdarsh/skills) | `upstream/realadarsh` | MIT |
+| [Vercel](https://github.com/vercel-labs/agent-desktop) | `upstream/vercel` | Apache-2.0 |
 
 ## Local skills and remaining gaps
 

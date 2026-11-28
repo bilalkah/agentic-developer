@@ -85,14 +85,9 @@
     "elf-inspection/UPSTREAM-LICENSE": "bff4c77f3ad34eeec1f1b00dc894d8f65ec529232cf1d9cec9f6429ba39069d7",
     "elf-inspection/UPSTREAM.md": "be05ac8fcb575c6209deba20fff269fc68d0be7d59150d4a746520831bf2bf82",
     "elf-inspection/references/cheatsheet.md": "8c0b697ccbdf94be1a840ee3db6cc530f8f4cbeedee740de0f4054e3bb56ac88",
-    "explain-for-understanding/README.md": "5c23af486f806258c4481a8d22feff0933912c4e66ac01938c6e30b11c19c92b",
-    "explain-for-understanding/SKILL.md": "be67d4fa236294d2466027e516aa632b0b276746678df7a037b45f25fec687fb",
-    "explain-for-understanding/UPSTREAM-LICENSE.md": "22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2",
-    "explain-for-understanding/UPSTREAM.md": "8be477617b0738894bf8306e7aa264ca8ef2869b544ba7ad74c11ddeabd03aba",
-    "explain-for-understanding/references/pedagogy-evidence.md": "3ad57ae59caa19df82c219168be4e215fbdcd91bb9bd082f58bce50c912fec2f",
-    "explain-for-understanding/references/subject-research.md": "058305533bc949492446337a1ce16d18532501ea720c9181ce8f9e0c91d884a2",
-    "explain-for-understanding/references/teaching-decisions.md": "efd7e9cb564b7e05482f1aecd810463cc5bf5c7ae63aa7f60d84b146acc117b4",
-    "explain-for-understanding/references/validation.md": "60c72bec46c33fc719692921d06822598e477bfbe0f5a82aa8bf28822e78de98",
+    "explain-for-understanding/SKILL.md": "5c383d51023e29bfc1a431804b147104dcde203a47226b57c5bc38bb3eca4940",
+    "explain-for-understanding/UPSTREAM-LICENSE.md": "0bbeea5f97be960286a5a22987ec280a70d72d4646d76349af81aa474a7a36b5",
+    "explain-for-understanding/UPSTREAM.md": "af72e260ed4a7025a133e024b6cb849a86e4e1cb10c6c5c8eab5c943755edb2e",
     "explore-codebase/SKILL.md": "1091a68a580c1f798e1c3d788e8306c8c0622051e7d074ae4ecf567994a352d2",
     "explore-codebase/UPSTREAM-LICENSE": "f00825d8a7566b141779923557fb7425845dfdb4be047c0db19604ee1f2cee36",
     "explore-codebase/UPSTREAM.md": "68c773acbf76f0b4b84a91533db8767650a13a942f86e7da942c9329303d0c89",
@@ -252,6 +247,9 @@
     "strace-ltrace/UPSTREAM-LICENSE": "bff4c77f3ad34eeec1f1b00dc894d8f65ec529232cf1d9cec9f6429ba39069d7",
     "strace-ltrace/UPSTREAM.md": "5556f01f71ff5580ef35feb61cbcbc42ec48de305a065d1720c69350530dde13",
     "strace-ltrace/references/strace-patterns.md": "6ee965c778a88baa6d7a87cb44ec048bc3bc5fe42160e20e603abc337dc02f81",
+    "technical-blog-writing/SKILL.md": "4215fbd172bab5ed2e69d236212a697161433a0ed441b3d1edb78a9d55ccffa7",
+    "technical-blog-writing/UPSTREAM-LICENSE": "8246c89e502d064252a2b4ceffa26601502fa39486df631171048ded4c371239",
+    "technical-blog-writing/UPSTREAM.md": "f27306d1fb51a25e2fddde7fb03826a96c89d20750d9078c116090383ea79673",
     "valgrind/SKILL.md": "4de4b8538eab6777fe98dba1211e758fa363f5e2803d08b10429933200d1237a",
     "valgrind/UPSTREAM-LICENSE": "bff4c77f3ad34eeec1f1b00dc894d8f65ec529232cf1d9cec9f6429ba39069d7",
     "valgrind/UPSTREAM.md": "70a5bb899a60a2efb72717bde049cc25fb72c9df0248a019b0b221c12de2980d",
@@ -259,15 +257,12 @@
     "verification-before-completion/SKILL.md": "748128b04f60e2efdd70afe3abd8e0d1d299f913458bc5e957fd001a59a18cf2",
     "verification-before-completion/UPSTREAM-LICENSE": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
     "verification-before-completion/UPSTREAM.md": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
-    "write-concise-docs/README.md": "09f587d5be110a3ae74a167f2b6ab7f07ff57ece93a5f618855ac74bfa9e725e",
-    "write-concise-docs/SKILL.md": "0291803ff77b1f3059cc7084f7084b4dc827cda0050506b0324703f5f45e12b0",
-    "write-concise-docs/UPSTREAM-LICENSE.md": "22fa3b1ec405fe440e86d0d293ce21de0c637ebc37f263dbe3032ee47215cfe2",
-    "write-concise-docs/UPSTREAM.md": "b8e5fd6c77093afe033d70f0f9dd2fe14d0bf48d8358dcefc1ce3f24bbd4d89c",
-    "write-concise-docs/references/agent-facing-docs.md": "ee054183ac2b952bdc5dab4ae32fa818bb96cb12c76b377c9a27f559101bd312",
-    "write-concise-docs/references/api-documentation-cli-help.md": "11d023cf9fea8831a04efd2a52bb632c92fe0f06ea5daf84aec64b344a57c20a",
-    "write-concise-docs/references/information-architecture.md": "bc7562f831daede8f89b1ab3c038739ff81751f089f335f284771f2273ec63bb",
-    "write-concise-docs/references/readme-patterns.md": "549c4cac08411476454580ee754cbfc36afc3df7ec0afddbefd010546bc7a64b",
-    "write-concise-docs/references/source-index.md": "b233d85cb2f861eddd3307f92f2383cf16d4907ff990f60eefb8fb2ca18abe42"
+    "write-concise-docs/SKILL.md": "b084a120878e5ebcecbeda6d32471728984c3543693addcb4620866caadbd88f",
+    "write-concise-docs/UPSTREAM-LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "write-concise-docs/UPSTREAM.md": "898b6cd1ec11bff2f122f70f52e05708107bff1b7a8ae78a4ee306b8771a410f",
+    "write-concise-docs/references/content-patterns.md": "08f9908c0965e3064c3293ab6ffd051598b0328132b3a63e51fb0da1e6ee3bcb",
+    "write-concise-docs/references/editorial-standards.md": "02872c1c2281b276e8c7afd335a7d5b996023869c17cd9e880d452ca5c3c4577",
+    "write-concise-docs/references/technical-verification.md": "f63f704409994cd443b0707977467a7f086192cf3a83318ed4fbaf917b310dac"
   },
   "repositories": {
     "docker": {
@@ -295,10 +290,20 @@
       "revision": "bbadaa631c37af594e5a05c9cefacd9956136b18",
       "url": "https://github.com/mattpocock/skills.git"
     },
+    "posit": {
+      "branch": "main",
+      "revision": "165cb237684b42d6bf33ae347ba0c61aad88dba4",
+      "url": "https://github.com/posit-conf-2026/llms.git"
+    },
     "postgres": {
       "branch": "main",
       "revision": "b2a76e22ef64f42f107d5cf5bc678f9652b5f0f2",
       "url": "https://github.com/gburd/postgres-agent-skills.git"
+    },
+    "realadarsh": {
+      "branch": "main",
+      "revision": "3621f81d21aa2ebb6524234e76aba035eac90e57",
+      "url": "https://github.com/RealAdarsh/skills.git"
     },
     "sentry": {
       "branch": "main",
@@ -319,6 +324,11 @@
       "branch": "main",
       "revision": "149d7b21f4067765b82e67029730b42d228ef4b4",
       "url": "https://github.com/trailofbits/skills.git"
+    },
+    "vercel": {
+      "branch": "main",
+      "revision": "ce2ddf07226346818de2a1c6bae9869cfad142df",
+      "url": "https://github.com/vercel-labs/agent-desktop.git"
     }
   }
 }

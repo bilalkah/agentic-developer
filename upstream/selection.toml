@@ -103,10 +103,37 @@ description = "Use when a technical decision depends on external evidence about 
 guidance = "Start with the technical-verification and source-evaluation references. Use official documentation, source, and small experiments. Research directly and write a durable artifact only when requested or useful under the project's rules."
 
 [skills.explain-for-understanding]
-repo = "magnus"
-path = "teach-me"
-description = "Use when the developer wants to learn a technical concept or build a mental model through progressive explanation, an example, or guided practice."
-guidance = "Start with the big picture and follow the concrete code or data flow. Use exercises and diagnostic questions only when they support the learner's stated goal."
+repo = "posit"
+path = ".agents/skills/explain"
+description = "Use when explaining what code, a change, or a technical concept does, how its parts work together, or why it works that way. Match the depth to the question and use guided practice when the learner wants it."
+guidance = """
+Treat workshop material and R examples as illustrations. Ground project
+explanations in the relevant code, tests, and observed behavior. Follow one
+concrete example or execution path when it helps connect the parts.
+Give a direct answer by default. Reserve prediction prompts and pauses for
+guided practice. Apply project scope and autonomy rules when the user also
+authorizes implementation.
+
+The upstream skill is reproduced verbatim. See [the upstream license](UPSTREAM-LICENSE.md)
+and [workshop credits](https://github.com/posit-conf-2026/llms#instructors).
+"""
+
+[skills.technical-blog-writing]
+repo = "realadarsh"
+path = "skills/technical-blog-writing"
+description = "Use when drafting or revising an engineering deep dive, experiment or benchmark report, decision or migration write-up, postmortem, or tutorial article. Connect the evidence to trade-offs and lessons."
+guidance = """
+Choose the article pattern that fits the reader's question. Use an evidence
+ledger in working context when the claims warrant it. For changes, show the
+old behavior, the mechanism that changed, and the observed result. For
+experiments, explain what the method can establish and where the result applies.
+Use research-technical for investigation and benchmark for measurement design
+or validation when needed.
+
+Use Simple English and the project's document format. Treat the skeleton and
+publishing checklist as optional aids. For maintained reference, procedures,
+and release documentation, use write-concise-docs.
+"""
 
 [skills.c4-diagramming]
 repo = "magnus"
@@ -115,10 +142,21 @@ description = "Use when drawing or reviewing technical architecture diagrams for
 guidance = "Choose the diagram level and renderer that fit the audience. The separate Mermaid validator is outside this selection. Use the project's existing renderer where available."
 
 [skills.write-concise-docs]
-repo = "magnus"
-path = "technical-documentation"
-description = "Use when writing or reviewing a README, CLI help, API reference, or engineering documentation that must match the current implementation."
-guidance = "Verify the text against the implementation. Replace superseded instructions and keep current-state docs concise. Use the project's memory conventions for decisions and status."
+repo = "vercel"
+path = ".agents/skills/technical-writer"
+description = "Use when writing or reviewing maintained developer documentation such as READMEs, CLI help, API references, concept and task guides, migration instructions, or release notes."
+guidance = """
+Apply the portable guidance on reader tasks, connected explanations, and
+source verification. Choose the relevant [content pattern](references/content-patterns.md).
+Use [technical verification](references/technical-verification.md) when claims
+need checking and [editorial standards](references/editorial-standards.md) when
+reworking the structure or flow of a document.
+
+Treat agent-desktop paths, commands, site conventions, and Vercel's house
+style as examples. Follow project terminology, Simple English, and local
+scope and documentation rules. Replace obsolete text in current-state docs.
+For releases, verify what shipped, who is affected, and any action required.
+"""
 
 [skills.simple-english]
 repo = "ste"

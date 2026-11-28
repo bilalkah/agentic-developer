@@ -6,6 +6,8 @@
 - The `generic`, `systems`, `cpp`, and `postgresql` profiles deploy local skills
   and selected upstream skills to Claude Code and Codex's native directories.
   See `SKILLS.md` for sources and the update workflow.
+- All profiles include skills for progressive technical explanation,
+  evidence-led engineering reports, and maintained developer and release docs.
 - `agentic.sh start` runs directly from the checkout. It detects the repository and profile, initializes or
   refreshes approved project content, checks upstream revisions in the
   background, and opens the native provider session. Optional update

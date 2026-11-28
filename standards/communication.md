@@ -20,3 +20,9 @@ source code or machine-readable files.
 The goal is understanding, not formal compliance with the standard. When
 precision and simplicity conflict, keep precision and add a short
 explanation.
+
+Use `explain-for-understanding` when the reader needs to understand how
+or why something works. Lead with the answer and give enough context to
+connect the problem, the mechanism, and its consequences. For reports
+and docs, use the relevant writing skill to connect decisions to evidence
+and show what the evidence supports. Add detail only as the reader needs it.

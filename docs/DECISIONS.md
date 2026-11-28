@@ -4,6 +4,22 @@ Significant decisions and their rationale. Architecture-level decisions
 (AD-n) live in `docs/ARCHITECTURE.md`; this file records implementation
 choices made during development.
 
+## Technical communication skills
+
+**Choose the skill by what the reader needs.** Posit's `explain` replaces
+Magnus's `teach-me` as the source for `explain-for-understanding`. It
+fits ordinary technical questions and supports guided practice on request.
+RealAdarsh provides patterns for evidence-led engineering reports.
+Vercel replaces the Magnus documentation source because it traces
+claims to the target version and connects behavior to the reader's task.
+The deployed names for explanation and documentation stay the same.
+
+Sentry's blog guide targets its own publication. Asunchu adds media
+production and another prose standard. Wondelai has detailed release
+guidance, but its broader audit and style workflow overlaps with the
+selected documentation and Simple English skills. The selection uses
+project conventions for prose, scope, and verification.
+
 ## 2026-11-28 — Live sync reuses native hooks and reloads
 
 **Live sync is a hook that runs `agentic sync`, not a daemon.** During a

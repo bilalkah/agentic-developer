@@ -18,6 +18,7 @@ skills = [
   "explore-codebase",           # CAP-4
   "research-technical",         # CAP-5
   "explain-for-understanding",  # CAP-6
+  "technical-blog-writing",
   "reproduce-before-fix",       # CAP-7
   "design-tests",               # CAP-8
   "review-code",                # CAP-9

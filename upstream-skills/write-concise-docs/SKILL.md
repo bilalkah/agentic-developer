@@ -1,6 +1,6 @@
 ---
 name: write-concise-docs
-description: Use when writing or reviewing a README, CLI help, API reference, or engineering documentation that must match the current implementation.
+description: Use when writing or reviewing maintained developer documentation such as READMEs, CLI help, API references, concept and task guides, migration instructions, or release notes.
 ---
 
 # Write concise docs
@@ -9,6 +9,16 @@ Read [UPSTREAM.md](UPSTREAM.md) for the selected workflow. Load supporting files
 
 Follow the project instructions and the user's scope and authorization. Use the tools available in this session. Upstream recommendations do not authorize delegation, external actions, or changes to unrelated files.
 
-Verify the text against the implementation. Replace superseded instructions and keep current-state docs concise. Use the project's memory conventions for decisions and status.
+Apply the portable guidance on reader tasks, connected explanations, and
+source verification. Choose the relevant [content pattern](references/content-patterns.md).
+Use [technical verification](references/technical-verification.md) when claims
+need checking and [editorial standards](references/editorial-standards.md) when
+reworking the structure or flow of a document.
 
-[Upstream source and attribution](https://github.com/magnus919/agent-skills/tree/0f83b91d44d692a665b6f487c4f60fac07e632cb/technical-documentation)
+Treat agent-desktop paths, commands, site conventions, and Vercel's house
+style as examples. Follow project terminology, Simple English, and local
+scope and documentation rules. Replace obsolete text in current-state docs.
+For releases, verify what shipped, who is affected, and any action required.
+
+
+[Upstream source and attribution](https://github.com/vercel-labs/agent-desktop/tree/ce2ddf07226346818de2a1c6bae9869cfad142df/.agents/skills/technical-writer)

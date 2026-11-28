@@ -38,3 +38,17 @@
 	path = upstream/ste
 	url = https://github.com/TheAngryByrd/simplified-technical-english-skill.git
 	branch = master
+[submodule "posit"]
+	path = upstream/posit
+	url = https://github.com/posit-conf-2026/llms.git
+	branch = main
+	shallow = true
+[submodule "realadarsh"]
+	path = upstream/realadarsh
+	url = https://github.com/RealAdarsh/skills.git
+	branch = main
+[submodule "vercel"]
+	path = upstream/vercel
+	url = https://github.com/vercel-labs/agent-desktop.git
+	branch = main
+	shallow = true
