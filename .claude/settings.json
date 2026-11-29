@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "agentic sync"
+            "command": "/home/bilal/repos/agentic-developer/agentic.sh sync"
           }
         ]
       }

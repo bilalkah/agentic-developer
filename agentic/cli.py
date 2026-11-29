@@ -148,6 +148,14 @@ def cmd_sync(args, out) -> int:
     it actually applied an update or paused for a conflict.
     """
     project = Path(args.path).resolve()
+    # Keep the live-sync hook correct even on a quiet turn: a moved
+    # checkout changes the launcher's absolute path. Best-effort, silent.
+    cfg_path = project / ".agentic" / CONFIG_NAME
+    if cfg_path.is_file():
+        try:
+            _configure_claude(project, ProjectConfig.load(cfg_path))
+        except (ConfigError, TOMLDecodeError, OSError, PathEscapeError, ValueError):
+            pass
     try:
         result = sync.sync_project(project, _render_specs)
     except (ConfigError, TOMLDecodeError, sources.SourceError, OSError,
