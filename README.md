@@ -13,7 +13,8 @@ cd ~/repos/any-project
 The launcher uses its own checkout as the canonical source and keeps
 your working directory. You can start from a subdirectory. It detects
 the repository root for project setup. Native source and build
-files select `systems`, `cpp`, or `postgresql`. Other projects use the
+files select `systems`, `cpp`, or `postgresql`. A React or Next.js
+dependency in `package.json` selects `web`. Other projects use the
 `generic` profile, which includes Docker and Compose. New projects use
 `profile = "auto"` in `.agentic/config.toml`. Existing explicit profiles
 remain in effect.
@@ -45,7 +46,9 @@ live = true
 ```
 
 With this on, `start` and `update` add a native Claude Code
-`UserPromptSubmit` hook that runs `agentic sync` between turns. `agentic
+`UserPromptSubmit` hook that runs `agentic sync` between turns. The hook
+holds this machine's path to `agentic.sh`, so it goes in
+`.claude/settings.local.json`, which stays out of git. `agentic
 sync` is quiet and cheap: it does nothing when the checkout has not
 changed, and when standards or skills change it updates the project
 files and prints one short line. It never writes over your edits in a

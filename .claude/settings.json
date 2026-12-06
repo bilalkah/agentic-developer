@@ -1,15 +1,3 @@
 {
-  "includeCoAuthoredBy": false,
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/home/bilal/repos/agentic-developer/agentic.sh sync"
-          }
-        ]
-      }
-    ]
-  }
+  "includeCoAuthoredBy": false
 }

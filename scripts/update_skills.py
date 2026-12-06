@@ -83,13 +83,23 @@ def export_skill(name: str, skill: dict, repo: tuple[Path, str, str, str]) -> di
     files = {}
     approvals = skill.get("executables", {})
     references = {path: dest for dest, path in skill.get("references", {}).items()}
+    # Reviewed upstream files that the deployed skill does not need, such as
+    # binary logos. Each entry must exist so stale exclusions are noticed.
+    excluded = {f"{source}/{path}" for path in skill.get("exclude", [])}
+    if missing := sorted(excluded - entries.keys()):
+        raise ValueError(f"{name}: excluded paths missing at {revision}: {', '.join(missing)}.")
+    skill_licenses = {f"{source}/{license}" for license in LICENSE_NAMES[:4]}
     found_scripts = set()
     licenses = set()
     for path, entry in entries.items():
+        if path in excluded:
+            continue
         if path in LICENSE_NAMES:
             licenses.add(path)
             files[f"UPSTREAM-{path}"] = read_blob(directory, entry, path)
             continue
+        if path in skill_licenses:
+            licenses.add(path)
         if path in references:
             relative = PurePosixPath(references[path])
             if relative.parts[0] != "references" or ".." in relative.parts:
@@ -127,8 +137,10 @@ def export_skill(name: str, skill: dict, repo: tuple[Path, str, str, str]) -> di
     for dest in references.values():
         if dest not in files:
             raise ValueError(f"{name}: reference {dest} missing at {revision}.")
-    if not licenses.intersection(LICENSE_NAMES[:4]):
-        raise ValueError(f"{name}: the upstream revision has no recognized root license.")
+    if not licenses.intersection({*LICENSE_NAMES[:4], *skill_licenses}):
+        raise ValueError(
+            f"{name}: the upstream revision has no recognized root or skill license."
+        )
     if set(approvals) != found_scripts:
         missing = ", ".join(sorted(set(approvals) - found_scripts))
         raise ValueError(f"{name}: remove obsolete executable approvals for {missing}.")

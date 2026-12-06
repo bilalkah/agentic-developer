@@ -3,7 +3,7 @@
 - `agentic install` refreshes central content. `agentic init` and
   `agentic update` sync instructions and skills while preserving conflicts
   and project memory.
-- The `generic`, `systems`, `cpp`, and `postgresql` profiles deploy local skills
+- The `generic`, `systems`, `cpp`, `postgresql`, and `web` profiles deploy local skills
   and selected upstream skills to Claude Code and Codex's native directories.
   See `SKILLS.md` for sources and the update workflow.
 - All profiles include skills for progressive technical explanation,

@@ -51,6 +51,9 @@ PROFILE_SKILLS = {
     "systems": SYSTEMS_SKILLS,
     "cpp": SYSTEMS_SKILLS | {"modern-cpp"},
     "postgresql": SYSTEMS_SKILLS | {"postgresql-development"},
+    "web": GENERIC_SKILLS | {
+        "frontend-design", "shadcn", "supabase", "supabase-postgres-best-practices",
+    },
 }
 
 
