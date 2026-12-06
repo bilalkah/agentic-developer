@@ -13,7 +13,8 @@ cd ~/repos/any-project
 The launcher uses its own checkout as the canonical source and keeps
 your working directory. You can start from a subdirectory. It detects
 the repository root for project setup. Native source and build
-files select `systems`, `cpp`, or `postgresql`. Other projects use the
+files select `systems`, `cpp`, or `postgresql`. A React or Next.js
+dependency in `package.json` selects `web`. Other projects use the
 `generic` profile, which includes Docker and Compose. New projects use
 `profile = "auto"` in `.agentic/config.toml`. Existing explicit profiles
 remain in effect.

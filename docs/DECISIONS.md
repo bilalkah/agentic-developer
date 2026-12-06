@@ -20,6 +20,27 @@ guidance, but its broader audit and style workflow overlaps with the
 selected documentation and Simple English skills. The selection uses
 project conventions for prose, scope, and verification.
 
+## 2026-12-06 — Web profile for React, Next.js, Supabase, and shadcn/ui
+
+**A `web` profile extends `generic`.** It adds `frontend-design`,
+`shadcn`, `supabase`, and `supabase-postgres-best-practices`. Detection
+looks for a `react` or `next` dependency in a `package.json` outside
+`node_modules`. Native sources keep precedence, so existing C, C++, and
+PostgreSQL projects keep their profiles.
+
+**Sources are the maintainers' own repositories.** Supabase and shadcn/ui
+maintain their skills. Anthropic's `frontend-design` carries its own
+Apache-2.0 license file, so the helper now accepts a license in the skill
+directory when the repository root has none. shadcn's binary logos are
+excluded explicitly, because the helper deploys text only. Its upstream
+skill runs `npx shadcn@latest info` on load. The deployed entry point does
+not run it, and the guidance prefers the project's pinned CLI version.
+
+**Not selected:** Vercel's React and composition skills (no license file
+in the tree), `next-best-practices` (replaced by Next.js bundled docs),
+the cache components workflows (only for `cacheComponents`, in the large
+Next.js repository), and community bundles that repackage the same skills.
+
 ## 2026-11-28 — Live sync reuses native hooks and reloads
 
 **Live sync is a hook that runs `agentic sync`, not a daemon.** During a

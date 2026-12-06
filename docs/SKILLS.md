@@ -40,6 +40,19 @@ entry point links to the original skill and loads references on demand.
 | Profiling and benchmarking | `linux-perf`, `benchmark` | Low-level, gburd | Separates sampling and hardware counters from repeatable A/B design, warm-up, drift, and variance. |
 | Binary analysis, ABI, ELF | `elf-inspection`, `abi-and-calling-conventions` | Low-level | Separates object metadata and linkage diagnosis from argument passing, stack alignment, and platform ABI. |
 
+## Web applications
+
+The `web` profile extends `generic`. Startup selects it when a
+`package.json` outside `node_modules` depends on `react` or `next`, and
+the project has no native sources.
+
+| Capability | Deployed skill | Source | Why this skill |
+| --- | --- | --- | --- |
+| Visual direction, typography, and interface copy | `frontend-design` | Anthropic | Pushes deliberate layout and type choices and plain interface copy. The project's design system, brand, and license rules take precedence. |
+| shadcn/ui components, themes, and registries | `shadcn` | shadcn/ui | Maintained by the component authors. Covers composition rules, forms, icons, styling, presets, and the CLI. |
+| Supabase Auth, clients, RLS, Storage, and functions | `supabase` | Supabase | Security checklist for auth and RLS traps, and current-documentation lookups. The project's migration workflow takes precedence. |
+| Postgres schema, indexes, RLS, and query performance | `supabase-postgres-best-practices` | Supabase | Short rule files with incorrect and correct SQL, loaded one at a time. |
+
 ## Research, teaching, and communication
 
 | Capability | Deployed skill | Source | Why this skill |
@@ -72,6 +85,9 @@ entry point links to the original skill and loads references on demand.
 | [Posit workshop by Garrick Aden-Buie and Sara Altman](https://github.com/posit-conf-2026/llms) | `upstream/posit` | CC BY-SA 4.0 |
 | [RealAdarsh](https://github.com/RealAdarsh/skills) | `upstream/realadarsh` | MIT |
 | [Vercel](https://github.com/vercel-labs/agent-desktop) | `upstream/vercel` | Apache-2.0 |
+| [Supabase](https://github.com/supabase/agent-skills) | `upstream/supabase` | MIT |
+| [shadcn/ui](https://github.com/shadcn-ui/ui) | `upstream/shadcn` | MIT |
+| [Anthropic](https://github.com/anthropics/skills) | `upstream/anthropic` | Apache-2.0 (`frontend-design` only; the repository has no root license) |
 
 ## Local skills and remaining gaps
 
@@ -84,6 +100,7 @@ removed from the canonical collection.
 - Requirements and implementation alternatives included [Requirements Analysis](https://github.com/Emmraan/agent-skills/tree/main/skills/agent-meta/requirements-analysis), [Copilot specifications](https://github.com/github/awesome-copilot/tree/main/skills/create-specification), and [Pocock's implement skill](https://github.com/mattpocock/skills/tree/main/skills/engineering/implement). Their mandatory phase gates, fixed artifacts, or required companion review conflict with routine autonomous work. The retained local workflows cover day-to-day engineering. A full stakeholder elicitation or product specification workflow remains outside the collection.
 - For C, [Han's C Systems Programming](https://github.com/TheBushidoCollective/han/tree/main/plugins/languages/c/skills/c-systems-programming) is tutorial-oriented, and [Trail of Bits C Review](https://github.com/trailofbits/skills/tree/main/plugins/c-review) requires a provider-specific orchestration workflow. Native C guidance and Linux tracing are covered. A Linux driver or kernel-module development workflow remains outside the collection.
 - PostgreSQL backend guidance covers storage and durability in its target engine. The architecture reference covers general storage trade-offs. Engine-specific RocksDB or WiredTiger implementation remains a gap. Supabase's SQL schema and policy guidance addresses database usage rather than in-server C. [Supabase Postgres best practices](https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices)
+- For web applications, [Vercel's agent skills](https://github.com/vercel-labs/agent-skills) (`react-best-practices`, `composition-patterns`, `web-design-guidelines`) state MIT only in skill metadata and the README. The reviewed tree has no license file, so they are not redistributed. Next.js 16.3 and later deliver the former `next-best-practices` content through bundled docs and generated agent rules, so it is no longer a skill. The cache components workflows live in the full [Next.js repository](https://github.com/vercel/next.js/tree/canary/skills) and apply only when `cacheComponents` is on. [laguagu's bundle](https://github.com/laguagu/claude-code-nextjs-skills) repackages these sources, so the originals are used instead.
 - Worktrees and commit messages are covered. General recovery, advanced history editing, and remote administration lack a selected skill. The broader [Dashed Git skill](https://github.com/dashed/claude-marketplace/tree/master/plugins/git/skills/git) had no applicable redistribution license in the reviewed tree.
 - The provider collections supplied useful comparisons. OpenAI's Notion research skill assumes Notion, and Anthropic's document co-authoring workflow calls for an extended collaboration process. The selected research and documentation skills work with local evidence and project files. [OpenAI research documentation](https://github.com/openai/skills/tree/main/skills/.curated/notion-research-documentation) · [Anthropic doc co-authoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring)
 
@@ -117,7 +134,10 @@ file to its reviewed bytes. `agentic.sh start` picks up the approved
 snapshot directly from the checkout. Projects can
 start without a submodule checkout.
 
-The helper exports from staged gitlinks. A changed or newly added
+The helper exports from staged gitlinks. A skill needs a license file at
+the repository root or in its own directory. Reviewed files that the
+skill does not need, such as binary logos, are listed in the entry's
+`exclude`; each excluded path must exist in the pinned revision. A changed or newly added
 executable or Docker template blocks export until its exact SHA-256 is
 recorded in the selection after inspection. Brainstorming's optional
 browser companion uses Bash and Node.js when requested. The export

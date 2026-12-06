@@ -1,0 +1,15 @@
+# Web application profile. React and Next.js front ends, with the
+# Supabase backend and shadcn/ui components that these projects often use,
+# on top of the generic baseline.
+
+name = "web"
+description = "React and Next.js applications, with Supabase and shadcn/ui, on top of the generic baseline."
+
+extends = "generic"
+
+skills = [
+  "frontend-design",
+  "shadcn",
+  "supabase",
+  "supabase-postgres-best-practices",
+]

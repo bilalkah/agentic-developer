@@ -15,6 +15,8 @@ _SCAN_LIMIT = 15_000
 _BUILD_FILES = {
     "Makefile", "GNUmakefile", "makefile", "Cargo.toml", "CMakeLists.txt", "meson.build",
 }
+# A React or Next.js dependency in any package.json outside node_modules.
+_WEB_DEPENDENCY = re.compile(rb'"(?:next|react)"\s*:')
 
 
 def project_root(path: Path) -> Path:
@@ -59,7 +61,7 @@ def detect_profile(project: Path) -> tuple[str, bool]:
         (project / "src/include/postgres.h").is_file()
         and (project / "src/backend").is_dir()
     )
-    cpp = native = extension = False
+    cpp = native = extension = web = False
     inspected = 0
     for root, directories, filenames in os.walk(project):
         directory = Path(root)
@@ -79,6 +81,8 @@ def detect_profile(project: Path) -> tuple[str, bool]:
                 extension = extension or b"pgxs" in text or (name == "Cargo.toml" and b"pgrx" in text)
                 if name in {"CMakeLists.txt", "meson.build"}:
                     cpp = cpp or bool(re.search(rb"\b(?:cxx|cpp)\b|\bcmake_cxx_", text))
+            elif name == "package.json" and not web:
+                web = bool(_WEB_DEPENDENCY.search(_read_marker(directory / name)))
             elif not extension and suffix == ".control":
                 text = _read_marker(directory / name)
                 extension = bool(re.search(rb"(?m)^\s*default_version\s*=", text))
@@ -91,4 +95,6 @@ def detect_profile(project: Path) -> tuple[str, bool]:
         return "postgresql", cpp
     if cpp:
         return "cpp", False
-    return ("systems" if native else "generic"), False
+    if native:
+        return "systems", False
+    return ("web" if web else "generic"), False
