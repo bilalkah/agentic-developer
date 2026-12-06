@@ -46,7 +46,9 @@ live = true
 ```
 
 With this on, `start` and `update` add a native Claude Code
-`UserPromptSubmit` hook that runs `agentic sync` between turns. `agentic
+`UserPromptSubmit` hook that runs `agentic sync` between turns. The hook
+holds this machine's path to `agentic.sh`, so it goes in
+`.claude/settings.local.json`, which stays out of git. `agentic
 sync` is quiet and cheap: it does nothing when the checkout has not
 changed, and when standards or skills change it updates the project
 files and prints one short line. It never writes over your edits in a

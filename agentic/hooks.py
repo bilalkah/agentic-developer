@@ -1,14 +1,17 @@
 """Manage the project's native Claude Code settings.
 
-Two settings are maintained in `.claude/settings.json`:
+Two settings are maintained:
 
-* **Commit attribution off** — `includeCoAuthoredBy = false` so Claude
-  Code does not add AI co-author / "generated with" trailers to commits.
-  This matches the shared commit conventions and is applied to every
-  managed project.
+* **Commit attribution off** — `includeCoAuthoredBy = false` in the
+  shared `.claude/settings.json`, so Claude Code does not add AI
+  co-author / "generated with" trailers to commits. This matches the
+  shared commit conventions and is applied to every managed project.
 * **Live-sync hook** — a `UserPromptSubmit` hook that runs `agentic
   sync` between turns (only when live sync is on). It runs before a
-  prompt, never during tool execution.
+  prompt, never during tool execution. The hook holds this machine's
+  launcher path, so it goes in `.claude/settings.local.json`, which is
+  kept out of git. A hook in the shared file breaks on every other
+  machine that checks out the project, so startup removes it from there.
 
 The hook calls the launcher `agentic.sh` by its resolved absolute path,
 never a bare `agentic`. The toolkit is installation-free: it is not on
@@ -29,12 +32,14 @@ from __future__ import annotations
 
 import json
 import shlex
+import subprocess
 from pathlib import Path
 from typing import Callable
 
 from .changeset import write_atomic
 
 CLAUDE_SETTINGS = ".claude/settings.json"
+CLAUDE_LOCAL_SETTINGS = ".claude/settings.local.json"
 # The pre-fix hook that assumed a global `agentic` on PATH. Recognized so
 # startup and sync can replace it with the absolute-path form.
 LEGACY_SYNC_COMMAND = "agentic sync"
@@ -74,13 +79,17 @@ def _is_managed(command: str) -> bool:
     return len(parts) >= 2 and parts[-1] == "sync" and Path(parts[0]).name == "agentic.sh"
 
 
-def _edit_settings(project: Path, mutate: Callable[[dict], bool]) -> bool:
+def _edit_settings(
+    project: Path, mutate: Callable[[dict], bool], name: str = CLAUDE_SETTINGS,
+    *, create: bool = True,
+) -> bool:
     """Safely read, mutate, and write Claude settings. Returns True on change.
 
-    Leaves a symlinked or unparseable settings file untouched.
+    Leaves a symlinked or unparseable settings file untouched. With
+    `create=False`, a missing file stays missing.
     """
-    path = project / CLAUDE_SETTINGS
-    if path.is_symlink():
+    path = project / name
+    if path.is_symlink() or (not create and not path.is_file()):
         return False
     data: dict = {}
     if path.is_file():
@@ -100,7 +109,45 @@ def _edit_settings(project: Path, mutate: Callable[[dict], bool]) -> bool:
     return True
 
 
-def _install_hook(data: dict, command: str) -> bool:
+def _remove_managed(data: dict) -> bool:
+    """Drop every managed live-sync hook, and any group or event it empties."""
+    hooks = data.get("hooks")
+    if not isinstance(hooks, dict) or not isinstance(hooks.get(_EVENT), list):
+        return False
+    _install_hook(data, None)
+    if not hooks[_EVENT]:
+        del hooks[_EVENT]
+    if not hooks:
+        del data["hooks"]
+    return True
+
+
+def _ignore_locally(project: Path, name: str) -> None:
+    """Keep `name` out of git through `.git/info/exclude` if nothing ignores it.
+
+    Claude Code ignores `settings.local.json` only when it creates the file
+    itself. The exclude file is local, so this changes no tracked file.
+    """
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(project), *args],
+                              capture_output=True, text=True, timeout=10)
+    try:
+        if git("check-ignore", "-q", "--no-index", name).returncode != 1:
+            return  # already ignored, or not a git repository
+        exclude = git("rev-parse", "--git-path", "info/exclude")
+        if exclude.returncode != 0:
+            return
+        path = Path(exclude.stdout.strip())
+        path = path if path.is_absolute() else project / path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = path.read_text("utf-8") if path.is_file() else ""
+        separator = "" if not text or text.endswith("\n") else "\n"
+        path.write_text(f"{text}{separator}/{name}\n", "utf-8")
+    except (OSError, subprocess.SubprocessError):
+        return
+
+
+def _install_hook(data: dict, command: str | None) -> bool:
     """Normalize the live-sync hook to `command`, preserving other hooks.
 
     Removes any managed hook (stale or correct), then appends exactly one
@@ -132,7 +179,8 @@ def _install_hook(data: dict, command: str) -> bool:
             cleaned.append(group)  # kept this group's unrelated hooks
         # else: the group held only our hook(s); drop the now-empty group
 
-    cleaned.append({"hooks": [{"type": "command", "command": command}]})
+    if command is not None:
+        cleaned.append({"hooks": [{"type": "command", "command": command}]})
     hooks[_EVENT] = cleaned
     return True
 
@@ -140,11 +188,18 @@ def _install_hook(data: dict, command: str) -> bool:
 def ensure_claude_hook(project: Path, script: Path | None = None) -> bool:
     """Idempotently install or correct the live-sync hook.
 
-    Writes the hook with the absolute launcher path and replaces any
-    earlier form (including the legacy bare `agentic sync`).
+    Writes the hook with this machine's absolute launcher path to the
+    local settings file and replaces any earlier form there (including
+    the legacy bare `agentic sync`). Removes managed hooks from the
+    shared settings file, where another machine's path breaks the turn.
     """
     command = sync_command(script)
-    return _edit_settings(project, lambda data: _install_hook(data, command))
+    moved = _edit_settings(project, _remove_managed, create=False)
+    installed = _edit_settings(
+        project, lambda data: _install_hook(data, command), CLAUDE_LOCAL_SETTINGS,
+    )
+    _ignore_locally(project, CLAUDE_LOCAL_SETTINGS)
+    return moved or installed
 
 
 def disable_coauthor(project: Path) -> bool:
